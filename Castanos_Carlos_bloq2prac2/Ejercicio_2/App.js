@@ -1,8 +1,8 @@
-var objeto;
+let objeto;
 
 window.onload = function () {
     objeto = new XMLHttpRequest();
-    var boton = document.getElementById("btnPost");
+    let boton = document.getElementById("btnPost");
 
     boton.onclick = function () {
         sacardatos("datos_post.php", "contenedor");
@@ -11,7 +11,7 @@ window.onload = function () {
 
 function sacardatos(datos, idDiv) {
     if (objeto) {
-        var lugar = document.getElementById(idDiv);
+        let lugar = document.getElementById(idDiv);
 
         objeto.open("POST", datos);
 

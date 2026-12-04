@@ -1,15 +1,15 @@
-var objeto;
+let objeto;
 
 window.onload = function () {
     objeto = new XMLHttpRequest();
-    var boton = document.getElementById("btnEnviarXML");
+    let boton = document.getElementById("btnEnviarXML");
 
     boton.onclick = function () {
-        var alumno = document.getElementById("txtAlumno").value;
-        var asignatura = document.getElementById("txtAsignatura").value;
-        var nota = document.getElementById("txtNota").value;
+        let alumno = document.getElementById("txtAlumno").value;
+        let asignatura = document.getElementById("txtAsignatura").value;
+        let nota = document.getElementById("txtNota").value;
 
-        var cadenaXML = '<?xml version="1.0" encoding="UTF-8"?>' +
+        let cadenaXML = '<?xml version="1.0" encoding="UTF-8"?>' +
                         '<registro>' +
                             '<alumno>' + alumno + '</alumno>' +
                             '<asignatura>' + asignatura + '</asignatura>' +
@@ -22,7 +22,7 @@ window.onload = function () {
 
 function sacardatos(datos, idDiv, xmlEnviar) {
     if (objeto) {
-        var lugar = document.getElementById(idDiv);
+        let lugar = document.getElementById(idDiv);
 
         objeto.open("POST", datos);
         objeto.setRequestHeader("Content-Type", "text/xml; charset=utf-8");
