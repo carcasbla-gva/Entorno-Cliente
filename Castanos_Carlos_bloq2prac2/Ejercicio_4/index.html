@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Anexo Ejercicio 4 - Envío de datos XML</title>
+    <script src="App.js" defer></script>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Envío de Datos XML al Servidor</h1>
+        </header>
+
+        <section>
+            <form id="formularioAjax">
+                <label for="txtAlumno">Alumno:</label>
+                <input type="text" id="txtAlumno" value="Carlos Castaños">
+                <br><br>
+                <label for="txtAsignatura">Asignatura:</label>
+                <input type="text" id="txtAsignatura" value="DWEC">
+                <br><br>
+                <label for="txtNota">Nota:</label>
+                <input type="text" id="txtNota" value="9.5">
+                <br><br>
+                <input type="button" id="btnEnviarXML" value="Enviar XML al servidor">
+            </form>
+
+            <div id="contenedor" style="background-color: #3399FF66; padding: 15px; margin-top: 15px;">
+                <p>Aquí aparecerá la respuesta tras procesar el XML...</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
