@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Anexo Ejercicio 3 - POST con parámetros</title>
+    <script src="App.js" defer></script>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Enviar Parámetros por POST a PHP</h1>
+        </header>
+
+        <section>
+            <form id="formularioAjax">
+                <label for="txtNombre">Nombre:</label>
+                <input type="text" id="txtNombre" name="nombre" value="Carlos Castaños">
+                <br><br>
+                <label for="txtCiclo">Ciclo:</label>
+                <input type="text" id="txtCiclo" name="ciclo" value="2º DAW">
+                <br><br>
+                <input type="button" id="btnEnviarPost" value="Enviar datos por POST">
+            </form>
+
+            <div id="contenedor" style="background-color: #3399FF66; padding: 15px; margin-top: 15px;">
+                <p>Esperando envío de parámetros por POST...</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
