@@ -25,6 +25,7 @@ services:
       MYSQL_PASSWORD: lamppass
     volumes:
       - db_data:/var/lib/mysql       # named volume: persistencia de la BD
+      - ./Ejercicio_1/bd.sql:/docker-entrypoint-initdb.d/bd.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpass"]
       interval: 10s

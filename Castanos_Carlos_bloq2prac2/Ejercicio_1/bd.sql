@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS dwec_ajax CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE dwec_ajax;
+CREATE DATABASE IF NOT EXISTS lampdb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE lampdb;
 
 CREATE TABLE IF NOT EXISTS modulos (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -8,8 +8,18 @@ CREATE TABLE IF NOT EXISTS modulos (
     horas INT NOT NULL
 );
 
-INSERT INTO modulos (siglas, nombre, horas) VALUES
-('DWEC', 'Desarrollo Web en Entorno Cliente', 140),
-('DWES', 'Desarrollo Web en Entorno Servidor', 160),
-('DAW', 'Despliegue de Aplicaciones Web', 80),
-('DIW', 'Diseño de Interfaces Web', 120);
+INSERT INTO modulos (siglas, nombre, horas)
+SELECT 'DWEC', 'Desarrollo Web en Entorno Cliente', 140
+WHERE NOT EXISTS (SELECT 1 FROM modulos WHERE siglas = 'DWEC');
+
+INSERT INTO modulos (siglas, nombre, horas)
+SELECT 'DWES', 'Desarrollo Web en Entorno Servidor', 160
+WHERE NOT EXISTS (SELECT 1 FROM modulos WHERE siglas = 'DWES');
+
+INSERT INTO modulos (siglas, nombre, horas)
+SELECT 'DAW', 'Despliegue de Aplicaciones Web', 80
+WHERE NOT EXISTS (SELECT 1 FROM modulos WHERE siglas = 'DAW');
+
+INSERT INTO modulos (siglas, nombre, horas)
+SELECT 'DIW', 'Diseño de Interfaces Web', 120
+WHERE NOT EXISTS (SELECT 1 FROM modulos WHERE siglas = 'DIW');

@@ -5,7 +5,7 @@ window.onload = function () {
     var boton = document.getElementById("btnConsultar");
 
     boton.onclick = function () {
-        sacardatos("consultar_bd.php", "contenedor");
+        sacardatos("consulta_bd.php", "contenedor");
     };
 };
 

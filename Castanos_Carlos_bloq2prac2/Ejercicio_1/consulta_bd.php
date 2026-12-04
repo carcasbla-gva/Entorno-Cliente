@@ -1,8 +1,8 @@
 <?php
-$servidor = "localhost";
-$usuario = "root";
-$password = "";
-$bd = "dwec_ajax";
+$servidor = getenv("DB_HOST") ?: "db";
+$usuario = getenv("DB_USER") ?: "lampuser";
+$password = getenv("DB_PASSWORD") ?: "lamppass";
+$bd = getenv("DB_NAME") ?: "lampdb";
 
 $conexion = new mysqli($servidor, $usuario, $password, $bd);
 
