@@ -1,8 +1,8 @@
-var objeto;
+let objeto;
 
 window.onload = function () {
     objeto = new XMLHttpRequest();
-    var boton = document.getElementById("btnCargar");
+    let boton = document.getElementById("btnCargar");
 
     boton.onclick = function () {
         sacardatos("proceso.php", "contenedor");
@@ -11,7 +11,7 @@ window.onload = function () {
 
 function sacardatos(datos, idDiv) {
     if (objeto) {
-        var lugar = document.getElementById(idDiv);
+        let lugar = document.getElementById(idDiv);
 
         objeto.open("GET", datos);
 
@@ -22,8 +22,8 @@ function sacardatos(datos, idDiv) {
                 } else {
                     lugar.innerHTML = "Error al cargar los datos: " + objeto.status;
                 }
-            } else if (objeto.readyState >= 1) {
-                lugar.innerHTML = "Cargando datos...";
+            } else if (objeto.readyState < 4) {
+                lugar.innerHTML = '<img src="cargando.gif" alt="Cargando...">';
             }
         };
 

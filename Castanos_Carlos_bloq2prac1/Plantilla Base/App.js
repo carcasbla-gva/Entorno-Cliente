@@ -1,7 +1,7 @@
 // 2. Evento semántico al cargar
 window.onload = function () {
     objecto = new XMLHttpRequest();
-    var boton = document.getElementById("btnMostrar");
+    let boton = document.getElementById("btnMostrar");
 
     boton.onclick = function () {
         // Llamamos a sacardatos pasando el json, el contenedor y la función que lo procesa
@@ -12,7 +12,7 @@ window.onload = function () {
 // 3. Función sacardatos
 function sacardatos(datos, idDiv) {
     if (objecto) {
-        var lugar = document.getElementById(idDiv);
+        let lugar = document.getElementById(idDiv);
 
         objecto.open("GET", datos);
 
@@ -27,7 +27,7 @@ function sacardatos(datos, idDiv) {
 
 // 4. Función específica para convertir y pintar el JSON
 function mostrarDatosJSON(xhr, respuestaLugar) {
-    var info = JSON.parse(xhr.responseText);
+    let info = JSON.parse(xhr.responseText);
     respuestaLugar.innerHTML = 
         "<p><strong>Nombre:</strong> " + info.nombre + "</p>" +
         "<p><strong>Curso:</strong> " + info.curso + "</p>" +

@@ -1,10 +1,10 @@
-var objeto;
+let objeto;
 
 window.onload = function () {
     objeto = new XMLHttpRequest();
 
-    var enlaceInicio = document.getElementById("enlaceInicio");
-    var enlaceBienvenida = document.getElementById("enlaceBienvenida");
+    let enlaceInicio = document.getElementById("enlaceInicio");
+    let enlaceBienvenida = document.getElementById("enlaceBienvenida");
 
     enlaceInicio.onclick = function (e) {
         e.preventDefault(); // Evitamos que el navegador recargue la página
@@ -19,7 +19,7 @@ window.onload = function () {
 
 function sacardatos(datos, idDiv) {
     if (objeto) {
-        var lugar = document.getElementById(idDiv);
+        let lugar = document.getElementById(idDiv);
 
         objeto.open("GET", datos);
 

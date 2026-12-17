@@ -1,8 +1,8 @@
-var objeto;
+let objeto;
 
 window.onload = function () {
     objeto = new XMLHttpRequest();
-    var boton = document.getElementById("btnEjecutar");
+    let boton = document.getElementById("btnEjecutar");
 
     boton.onclick = function () {
         sacardatos("scriptExterno.js", "contenedor");

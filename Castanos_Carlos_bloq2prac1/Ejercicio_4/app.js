@@ -1,8 +1,8 @@
-var objeto;
+let objeto;
 
 window.onload = function () {
     objeto = new XMLHttpRequest();
-    var boton = document.getElementById("btnMostrar");
+    let boton = document.getElementById("btnMostrar");
 
     boton.onclick = function () {
         sacardatos("datos.xml", "contenedor");
@@ -11,7 +11,7 @@ window.onload = function () {
 
 function sacardatos(datos, idDiv) {
     if (objeto) {
-        var lugar = document.getElementById(idDiv);
+        let lugar = document.getElementById(idDiv);
 
         objeto.open("GET", datos);
 
@@ -26,13 +26,13 @@ function sacardatos(datos, idDiv) {
 }
 
 function mostrarDatosXML(xhr, respuestaLugar) {
-    var xml = xhr.responseXML;
-    var modulos = xml.getElementsByTagName("modulo");
-    var html = "<ul>";
+    let xml = xhr.responseXML;
+    let modulos = xml.getElementsByTagName("modulo");
+    let html = "<ul>";
 
-    for (var i = 0; i < modulos.length; i++) {
-        var nombre = modulos[i].getElementsByTagName("nombre")[0].textContent;
-        var curso = modulos[i].getElementsByTagName("curso")[0].textContent;
+    for (let i = 0; i < modulos.length; i++) {
+        let nombre = modulos[i].getElementsByTagName("nombre")[0].textContent;
+        let curso = modulos[i].getElementsByTagName("curso")[0].textContent;
         html += "<li><strong>" + nombre + "</strong> (" + curso + ")</li>";
     }
 
