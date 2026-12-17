@@ -10,8 +10,6 @@ function sacardatos(datos, idDiv) {
     let lugar = document.getElementById(idDiv);
     let objeto = new XMLHttpRequest();
 
-    // Mostrar el indicador una sola vez. Reemplazarlo en cada cambio de
-    // readyState reinicia la animación antes de que el GIF pueda reproducirse.
     lugar.innerHTML = '<img src="cargando.gif" alt="Cargando...">';
 
     objeto.open("GET", datos);
