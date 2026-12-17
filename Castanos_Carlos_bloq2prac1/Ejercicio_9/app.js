@@ -1,7 +1,4 @@
-let objeto;
-
 window.onload = function () {
-    objeto = new XMLHttpRequest();
     let boton = document.getElementById("btnCargar");
 
     boton.onclick = function () {
@@ -10,23 +7,22 @@ window.onload = function () {
 };
 
 function sacardatos(datos, idDiv) {
-    if (objeto) {
-        let lugar = document.getElementById(idDiv);
+    let lugar = document.getElementById(idDiv);
+    let objeto = new XMLHttpRequest();
 
-        objeto.open("GET", datos);
+    // Mostrar el indicador una sola vez. Reemplazarlo en cada cambio de
+    // readyState reinicia la animación antes de que el GIF pueda reproducirse.
+    lugar.innerHTML = '<img src="cargando.gif" alt="Cargando...">';
 
-        objeto.onreadystatechange = function () {
-            if (objeto.readyState == 4) {
-                if (objeto.status == 200) {
-                    lugar.innerHTML = objeto.responseText;
-                } else {
-                    lugar.innerHTML = "Error al cargar los datos: " + objeto.status;
-                }
-            } else if (objeto.readyState < 4) {
-                lugar.innerHTML = '<img src="cargando.gif" alt="Cargando...">';
+    objeto.open("GET", datos);
+    objeto.onreadystatechange = function () {
+        if (objeto.readyState === 4) {
+            if (objeto.status === 200) {
+                lugar.innerHTML = objeto.responseText;
+            } else {
+                lugar.textContent = "Error al cargar los datos: " + objeto.status;
             }
-        };
-
-        objeto.send(null);
-    }
+        }
+    };
+    objeto.send(null);
 }
