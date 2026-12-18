@@ -26,7 +26,8 @@ function sacardatos(datos, idDiv) {
 }
 
 function mostrarDatosXML(xhr, respuestaLugar) {
-    let xml = xhr.responseXML;
+    let textoXML = xhr.responseText;
+    let xml = new DOMParser().parseFromString(textoXML, "text/xml");
     let modulos = xml.getElementsByTagName("modulo");
     let html = "<ul>";
 
