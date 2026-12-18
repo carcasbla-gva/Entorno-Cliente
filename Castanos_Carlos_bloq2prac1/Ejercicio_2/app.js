@@ -6,13 +6,13 @@ window.onload = function () {
     let enlaceInicio = document.getElementById("enlaceInicio");
     let enlaceBienvenida = document.getElementById("enlaceBienvenida");
 
-    enlaceInicio.onclick = function (e) {
-        e.preventDefault(); // Evitamos que el navegador recargue la página
+    enlaceInicio.onclick = function (event) {
+        event.preventDefault(); // Evitamos que el navegador recargue la página
         sacardatos("inicio.html", "contenedor");
     };
 
-    enlaceBienvenida.onclick = function (e) {
-        e.preventDefault();
+    enlaceBienvenida.onclick = function (event) {
+        event.preventDefault();
         sacardatos("bienvenida.html", "contenedor");
     };
 };
