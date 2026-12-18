@@ -13,14 +13,14 @@ function sacardatos(datos, idDiv) {
     if (objeto) {
         let lugar = document.getElementById(idDiv);
 
-        objecto.open("GET", datos);
+        objeto.open("GET", datos);
 
-        objecto.onreadystatechange = function () {
-            if (objecto.readyState == 4 && objecto.status == 200) {
-                mostrarDatosJSON(objecto, lugar);
+        objeto.onreadystatechange = function () {
+            if (objeto.readyState == 4 && objeto.status == 200) {
+                mostrarDatosJSON(objeto, lugar);
             }
         };
-        objecto.send(null);
+        objeto.send(null);
     }
 }
 
