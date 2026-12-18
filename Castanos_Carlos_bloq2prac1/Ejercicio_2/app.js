@@ -7,7 +7,7 @@ window.onload = function () {
     let enlaceBienvenida = document.getElementById("enlaceBienvenida");
 
     enlaceInicio.onclick = function (event) {
-        event.preventDefault(); // Evitamos que el navegador recargue la página
+        event.preventDefault();
         sacardatos("inicio.html", "contenedor");
     };
 

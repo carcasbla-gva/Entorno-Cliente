@@ -1,4 +1,7 @@
+let objeto;
+
 window.onload = function () {
+    objeto = new XMLHttpRequest();
     let boton = document.getElementById("btnCargar");
 
     boton.onclick = function () {
@@ -8,7 +11,6 @@ window.onload = function () {
 
 function sacardatos(datos, idDiv) {
     let lugar = document.getElementById(idDiv);
-    let objeto = new XMLHttpRequest();
 
     lugar.innerHTML = '<img src="cargando.gif" alt="Cargando...">';
 
